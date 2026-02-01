@@ -227,9 +227,10 @@ sol
                     const lName = itemL.rawName; // 예: "BTC"
                     const sName = itemS.rawName; // 예: "ETH"
                     
-                    const groupNameCol = `${lName} ${sName}`;
+                    // ★ 수정된 부분: L코인+, S코인- 형식 적용
+                    const groupNameCol = `${lName}+ ${sName}-`;
                     
-                    // 기존 로직 유지: 입력값(BTC) 뒤에 USDT를 붙여서 심볼 컬럼 생성
+                    // 기존 로직: 심볼 컬럼 생성 (G열)
                     const symbolsCol = `${lName}USDT,L\n${sName}USDT,S`;
 
                     const row = [
@@ -249,7 +250,7 @@ sol
     function setColumnWidth(ws) {
         const wscols = [];
         for(let i=0; i<9; i++) {
-            wscols.push({wch: 14});
+            wscols.push({wch: 16}); // 너비 약간 증가
         }
         ws['!cols'] = wscols;
     }
